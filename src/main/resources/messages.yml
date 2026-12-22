@@ -1,0 +1,76 @@
+# ====================================================================
+#                 MLBoxPvP — Üzenetek (Szortírozva)
+#    Támogatott színek: &#RRGGBB, #RRGGBB, &a-&f, <gradient:#a:#b>
+# ====================================================================
+
+prefix: "<gradient:#38bdf8:#6366f1><bold>MLBoxPvP</bold></gradient> &#475569» &r"
+
+# --------------------------------------------------------------------
+# 1. Általános üzenetek
+# --------------------------------------------------------------------
+general:
+  no-permission: "&#ef4444Ehhez nincs jogosultságod!"
+  player-only: "&#ef4444Ezt a parancsot csak játékos használhatja!"
+  invalid-number: "&#ef4444Érvénytelen számformátum!"
+  invalid-material: "&#ef4444Ismeretlen Minecraft tárgy/blokk: &#f8fafc{value}"
+  reloaded: "&#22c55eAz MLBoxPvP összes konfigurációja (config, messages, mines) sikeresen újratöltve!"
+
+# --------------------------------------------------------------------
+# 2. NPC üzenetek
+# --------------------------------------------------------------------
+npc:
+  spawned: "&#22c55eNPC sikeresen lehelyezve a(z) {mine} &#22c55ebányához!"
+  removed: "&#facc15A legközelebbi MLBoxPvP NPC eltávolítva."
+  none-nearby: "&#ef4444Nem található MLBoxPvP NPC 5 blokkon belül!"
+  list-header: "<gradient:#38bdf8:#6366f1><bold>=== MLBoxPvP Bánya NPC-k ===</bold></gradient>"
+  list-entry: " &#475569• &#f8fafc{mine} &#64748b— &#94a3b8{world} ({x}, {y}, {z})"
+  list-empty: "&#94a3b8Még nincs lehelyezett bánya NPC."
+
+# --------------------------------------------------------------------
+# 3. Bolt / Csere (GUI) üzenetek
+# --------------------------------------------------------------------
+shop:
+  gui-category-title: "{mine_name} &#475569| &#e2e8f0Válassz kategóriát"
+  gui-items-title: "{mine_name} &#475569| {category_name}"
+  lore-cost-header: "&#94a3b8Szükséges a fejlesztéshez:"
+  lore-cost-line: " &#475569• &#f8fafc{amount}x {item} &#64748b({have}/{amount})"
+  lore-gear-have: " &#475569• &#94a3b8Előző tárgy: {gear} &#22c55e✔"
+  lore-gear-missing: " &#475569• &#94a3b8Előző tárgy: {gear} &#ef4444✘"
+  lore-can-buy: "&#22c55e&l✔ Kattints a vásárláshoz!"
+  lore-can-upgrade: "&#22c55e&l⬆ Kattints a fejlesztéshez! &#94a3b8(helyben átalakul)"
+  lore-cannot-buy: "&#ef4444&l✘ Még nem teljesül minden feltétel!"
+  back-button: "&#facc15◀ Vissza a kategóriákhoz"
+  close-button: "&#ef4444✕ Bezárás"
+  purchased: "&#22c55eSikeresen megvásároltad: &#f8fafc{item}&#22c55e!"
+  upgraded: "&#22c55e&l⬆ FEJLESZTVE! &#94a3b8A felszerelésed átalakult: &#f8fafc{item}&#94a3b8!"
+  not-enough-items: "&#ef4444Nincs elég nyersanyagod ehhez! Szükséges: &#f8fafc{cost}"
+  missing-gear: "&#ef4444Ehhez a fejlesztéshez nálad (vagy rajtad) kell legyen az előző szint: {gear}&#ef4444!"
+  empty-category: "&#94a3b8Ebben a kategóriában még nincs beállítva tárgy."
+
+# --------------------------------------------------------------------
+# 4. Bánya & Mob üzenetek
+# --------------------------------------------------------------------
+mine:
+  not-found: "&#ef4444Nem létezik ilyen bánya: &#f8fafc{mine}"
+  already-exists: "&#ef4444Már létezik &#f8fafc{mine} &#ef4444nevű bánya!"
+  created: "&#22c55eÚj bánya létrehozva: &#f8fafc{mine} &#94a3b8(Blokk: {block}, Drop: {drop})"
+  deleted: "&#facc15Bánya törölve: &#f8fafc{mine}"
+  block-added: "&#22c55eBlokk (&#f8fafc{block}&#22c55e) hozzáadva a(z) &#f8fafc{mine} &#22c55ebányához!"
+  block-removed: "&#facc15Blokk (&#f8fafc{block}&#facc15) eltávolítva a(z) &#f8fafc{mine} &#facc15bányából!"
+
+mob:
+  progress-actionbar: "{mine_name} &#475569| &#94a3b8Mob megjelenésig: &#38bdf8{current}/{target} &#94a3b8blokk"
+  spawned: "&#f97316&l⚔ {mob_name} &#f8fafcmegjelent a bányában! &#94a3b8(❤ {hp} HP)"
+  killed-reward: "&#22c55eLegyőzted: {mob_name}&#22c55e! Jutalom: &#38bdf8+{amount}x {drop}"
+  updated: "&#22c55eA(z) &#f8fafc{mine} &#22c55ebánya mob beállítása frissítve: &#38bdf8{field} &#64748b= &#f8fafc{value}"
+  manual-spawned: "&#22c55eTeszt bánya-mob lespawnolva: {mob_name}"
+
+# --------------------------------------------------------------------
+# 5. Admin csere-szerkesztő üzenetek
+# --------------------------------------------------------------------
+trade:
+  hold-reward: "&#ef4444Tarts egy tárgyat a fő kezedben — ez lesz a jutalom, amit a játékos kap!"
+  added: "&#22c55eÚj csere mentve! &#94a3b8[{mine} / {category} / {id}] — Ár: &#f8fafc{amount}x {cost}"
+  removed: "&#facc15Csere törölve: &#f8fafc{mine} / {category} / {id}"
+  not-found: "&#ef4444Nem található ilyen csere ID: &#f8fafc{id}"
+  invalid-category: "&#ef4444Érvénytelen kategória! Használd: &#f8fafcswords, armor, pickaxes"

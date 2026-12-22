@@ -1,0 +1,70 @@
+# ====================================================================
+#                     MLBoxPvP — Fő konfiguráció
+#    Támogatott színformátumok minden fájlban:
+#      • HEX: &#38bdf8 vagy #38bdf8
+#      • Legacy: &a, &b, &l, &r
+#      • MiniMessage: <gradient:#38bdf8:#6366f1><bold>Szöveg</bold></gradient>
+# ====================================================================
+
+# --------------------------------------------------------------------
+# 1. GUI Dizájn beállítások
+# --------------------------------------------------------------------
+gui:
+  border-material: BLACK_STAINED_GLASS_PANE
+  accent-material: GRAY_STAINED_GLASS_PANE
+  back-button-material: ARROW
+  close-button-material: BARRIER
+  # Alapértelmezett kategória megjelenés (felülírható a mines.yml-ben is)
+  categories:
+    swords:
+      slot: 11
+      icon: WOODEN_SWORD
+      name: "&#f97316&l⚔ Kard Fejlesztések"
+      lore:
+        - "&#94a3b8Fejleszd a kardodat lépésről lépésre"
+        - "&#94a3b8ebből a bányából!"
+        - ""
+        - "&#22c55e▸ Kattints a megnyitáshoz!"
+    armor:
+      slot: 13
+      icon: LEATHER_CHESTPLATE
+      name: "&#38bdf8&l🛡 Bőr Szett Fejlesztések"
+      lore:
+        - "&#94a3b8Színes bőr szettek — a meglévő"
+        - "&#94a3b8páncélod helyben fejlődik tovább!"
+        - ""
+        - "&#22c55e▸ Kattints a megnyitáshoz!"
+    pickaxes:
+      slot: 15
+      icon: STONE_PICKAXE
+      name: "&#facc15&l⛏ Csákány Fejlesztések"
+      lore:
+        - "&#94a3b8Gyorsabb bányászat több szinten"
+        - "&#94a3b8keresztül!"
+        - ""
+        - "&#22c55e▸ Kattints a megnyitáshoz!"
+
+# --------------------------------------------------------------------
+# 2. Bánya-mob globális beállítások
+# --------------------------------------------------------------------
+mine-mobs:
+  # Megmutassa-e az ActionBarban, hány blokk van hátra a mob spawnolásáig
+  show-progress-actionbar: true
+  # Törölje-e a mob alap vanilla dropjait (pl. rothadt hús, csont)
+  clear-vanilla-drops: true
+  # Közvetlenül a gyilkos inventoryjába kerüljön-e a jutalom (false = földre dobja)
+  direct-to-inventory: true
+  # Mennyi idő után tűnjön el a mob, ha senki nem öli meg (másodperc)
+  default-despawn-seconds: 120
+  # HP kijelző formátum a mob feje felett ({name}, {hp}, {max_hp}, {hp_color})
+  nametag-format: "{name} &#64748b| {hp_color}❤ {hp}/{max_hp}"
+
+# --------------------------------------------------------------------
+# 3. Hanghatások
+# --------------------------------------------------------------------
+sounds:
+  purchase-success: ENTITY_EXPERIENCE_ORB_PICKUP
+  purchase-fail: ENTITY_VILLAGER_NO
+  gui-click: UI_BUTTON_CLICK
+  mob-spawn: ENTITY_ZOMBIE_VILLAGER_CURE
+  mob-reward: ENTITY_PLAYER_LEVELUP

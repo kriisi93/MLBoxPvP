@@ -1,0 +1,797 @@
+# ====================================================================
+#          MLBoxPvP — Bányák, Fejlesztési Láncok és Bánya-Mobok
+# ====================================================================
+# Kiegyensúlyozott BoxPvP fejlődés:
+#   • Szettek: KIZÁRÓLAG színes BŐR szettek (a szín + védelem fejlődik!)
+#   • Kardok:  FA KARD minden bányánál, a legfelső (Gyémánt) bányánál KŐ KARD!
+#   • Lánc:    Minden következő szinthez kell az előző (requires-gear),
+#              és vásárláskor a meglévő tárgy HELYBEN átalakul az új szintre!
+# ====================================================================
+
+mines:
+
+  # ==================================================================
+  # 1. SZÉN BÁNYA (Kezdő — Sötétszürke -> Ezüst bőr szett, Fa Kard I-III)
+  # ==================================================================
+  coal:
+    display-name: "<gradient:#64748b:#cbd5e1><bold>Szén Bánya</bold></gradient>"
+    npc-name: "<gradient:#94a3b8:#f8fafc><bold>✦ Szén Kereskedő ✦</bold></gradient>"
+    accent-color: "#94a3b8"
+    blocks:
+      - COAL_ORE
+      - DEEPSLATE_COAL_ORE
+      - COAL_BLOCK
+    mob:
+      enabled: true
+      blocks-to-spawn: 20
+      entity-type: ZOMBIE
+      name: "&#94a3b8&lSzén Őrző"
+      max-health: 20.0
+      attack-damage: 3.0
+      drop-material: COAL
+      drop-min: 8
+      drop-max: 16
+      despawn-seconds: 120
+    categories:
+      swords:
+        coal_sword_1:
+          slot: 11
+          gear-id: coal_sword_1
+          cost:
+            material: COAL
+            amount: 24
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: WOODEN_SWORD
+            amount: 1
+            name: "&#94a3b8&lSzén Fa Kard I"
+            lore:
+              - "&#64748b1. szintű kezdő kard."
+            enchants:
+              UNBREAKING: 1
+        coal_sword_2:
+          slot: 13
+          gear-id: coal_sword_2
+          requires-gear: coal_sword_1
+          requires-gear-name: "&#94a3b8Szén Fa Kard I"
+          cost:
+            material: COAL
+            amount: 48
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: WOODEN_SWORD
+            amount: 1
+            name: "&#cbd5e1&lSzén Fa Kard II"
+            lore:
+              - "&#64748b2. szintű fejlesztett fa kard."
+            enchants:
+              SHARPNESS: 1
+              UNBREAKING: 2
+        coal_sword_3:
+          slot: 15
+          gear-id: coal_sword_3
+          requires-gear: coal_sword_2
+          requires-gear-name: "&#cbd5e1Szén Fa Kard II"
+          cost:
+            material: COAL
+            amount: 64
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: WOODEN_SWORD
+            amount: 1
+            name: "&#f1f5f9&lSzén Fa Kard III"
+            lore:
+              - "&#64748bMax Szén szint — továbbfejleszthető a Lapis Bányában!"
+            enchants:
+              SHARPNESS: 2
+              UNBREAKING: 2
+      armor:
+        # --- 1. sor: Szén Bőr Szett I (Sötétszürke #475569) ---
+        coal_helmet_1:
+          slot: 10
+          gear-id: coal_helmet_1
+          cost:
+            material: COAL
+            amount: 20
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: LEATHER_HELMET
+            amount: 1
+            name: "&#94a3b8&lSzén Bőr Sisak I"
+            leather-color: "#475569"
+            enchants:
+              UNBREAKING: 1
+        coal_chest_1:
+          slot: 12
+          gear-id: coal_chest_1
+          cost:
+            material: COAL
+            amount: 32
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: LEATHER_CHESTPLATE
+            amount: 1
+            name: "&#94a3b8&lSzén Bőr Mellvért I"
+            leather-color: "#475569"
+            enchants:
+              UNBREAKING: 1
+        coal_legs_1:
+          slot: 14
+          gear-id: coal_legs_1
+          cost:
+            material: COAL
+            amount: 28
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: LEATHER_LEGGINGS
+            amount: 1
+            name: "&#94a3b8&lSzén Bőr Nadrág I"
+            leather-color: "#475569"
+            enchants:
+              UNBREAKING: 1
+        coal_boots_1:
+          slot: 16
+          gear-id: coal_boots_1
+          cost:
+            material: COAL
+            amount: 20
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: LEATHER_BOOTS
+            amount: 1
+            name: "&#94a3b8&lSzén Bőr Csizma I"
+            leather-color: "#475569"
+            enchants:
+              UNBREAKING: 1
+        # --- 2. sor: Szén Bőr Szett II (Ezüstszürke #94a3b8) ---
+        coal_helmet_2:
+          slot: 19
+          gear-id: coal_helmet_2
+          requires-gear: coal_helmet_1
+          requires-gear-name: "&#94a3b8Szén Bőr Sisak I"
+          cost:
+            material: COAL
+            amount: 48
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: LEATHER_HELMET
+            amount: 1
+            name: "&#e2e8f0&lSzén Bőr Sisak II"
+            leather-color: "#94a3b8"
+            enchants:
+              PROTECTION: 1
+              UNBREAKING: 2
+        coal_chest_2:
+          slot: 21
+          gear-id: coal_chest_2
+          requires-gear: coal_chest_1
+          requires-gear-name: "&#94a3b8Szén Bőr Mellvért I"
+          cost:
+            material: COAL
+            amount: 64
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: LEATHER_CHESTPLATE
+            amount: 1
+            name: "&#e2e8f0&lSzén Bőr Mellvért II"
+            leather-color: "#94a3b8"
+            enchants:
+              PROTECTION: 1
+              UNBREAKING: 2
+        coal_legs_2:
+          slot: 23
+          gear-id: coal_legs_2
+          requires-gear: coal_legs_1
+          requires-gear-name: "&#94a3b8Szén Bőr Nadrág I"
+          cost:
+            material: COAL
+            amount: 56
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: LEATHER_LEGGINGS
+            amount: 1
+            name: "&#e2e8f0&lSzén Bőr Nadrág II"
+            leather-color: "#94a3b8"
+            enchants:
+              PROTECTION: 1
+              UNBREAKING: 2
+        coal_boots_2:
+          slot: 25
+          gear-id: coal_boots_2
+          requires-gear: coal_boots_1
+          requires-gear-name: "&#94a3b8Szén Bőr Csizma I"
+          cost:
+            material: COAL
+            amount: 48
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: LEATHER_BOOTS
+            amount: 1
+            name: "&#e2e8f0&lSzén Bőr Csizma II"
+            leather-color: "#94a3b8"
+            enchants:
+              PROTECTION: 1
+              UNBREAKING: 2
+      pickaxes:
+        coal_pick_1:
+          slot: 11
+          gear-id: coal_pick_1
+          cost:
+            material: COAL
+            amount: 20
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: WOODEN_PICKAXE
+            amount: 1
+            name: "&#94a3b8&lSzén Csákány I"
+            enchants:
+              EFFICIENCY: 1
+              UNBREAKING: 1
+        coal_pick_2:
+          slot: 13
+          gear-id: coal_pick_2
+          requires-gear: coal_pick_1
+          requires-gear-name: "&#94a3b8Szén Csákány I"
+          cost:
+            material: COAL
+            amount: 40
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: STONE_PICKAXE
+            amount: 1
+            name: "&#cbd5e1&lSzén Csákány II"
+            enchants:
+              EFFICIENCY: 1
+              UNBREAKING: 2
+        coal_pick_3:
+          slot: 15
+          gear-id: coal_pick_3
+          requires-gear: coal_pick_2
+          requires-gear-name: "&#cbd5e1Szén Csákány II"
+          cost:
+            material: COAL
+            amount: 64
+            display-name: "&#cbd5e1Szén"
+          reward:
+            material: STONE_PICKAXE
+            amount: 1
+            name: "&#f1f5f9&lSzén Csákány III"
+            enchants:
+              EFFICIENCY: 2
+              UNBREAKING: 2
+
+  # ==================================================================
+  # 2. LAPIS BÁNYA (Középhaladó — Királykék -> Égkék bőr, Fa Kard IV-VI)
+  # ==================================================================
+  lapis:
+    display-name: "<gradient:#2563eb:#38bdf8><bold>Lapis Bánya</bold></gradient>"
+    npc-name: "<gradient:#2563eb:#38bdf8><bold>✦ Lapis Kereskedő ✦</bold></gradient>"
+    accent-color: "#3b82f6"
+    blocks:
+      - LAPIS_ORE
+      - DEEPSLATE_LAPIS_ORE
+      - LAPIS_BLOCK
+    mob:
+      enabled: true
+      blocks-to-spawn: 25
+      entity-type: ZOMBIE
+      name: "&#3b82f6&lLapis Őrző"
+      max-health: 20.0
+      attack-damage: 3.5
+      drop-material: LAPIS_LAZULI
+      drop-min: 10
+      drop-max: 20
+      despawn-seconds: 120
+    categories:
+      swords:
+        lapis_sword_1:
+          slot: 11
+          gear-id: lapis_sword_1
+          requires-gear: coal_sword_3
+          requires-gear-name: "&#f1f5f9Szén Fa Kard III"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 48
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: WOODEN_SWORD
+            amount: 1
+            name: "&#3b82f6&lLapis Fa Kard I"
+            lore:
+              - "&#94a3b8Megerősített kék rúnás fa penge."
+            enchants:
+              SHARPNESS: 2
+              UNBREAKING: 3
+        lapis_sword_2:
+          slot: 13
+          gear-id: lapis_sword_2
+          requires-gear: lapis_sword_1
+          requires-gear-name: "&#3b82f6Lapis Fa Kard I"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 64
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: WOODEN_SWORD
+            amount: 1
+            name: "&#60a5fa&lLapis Fa Kard II"
+            enchants:
+              SHARPNESS: 3
+              UNBREAKING: 3
+        lapis_sword_3:
+          slot: 15
+          gear-id: lapis_sword_3
+          requires-gear: lapis_sword_2
+          requires-gear-name: "&#60a5faLapis Fa Kard II"
+          cost:
+            material: LAPIS_BLOCK
+            amount: 12
+            display-name: "&#2563ebLapis Blokk"
+          reward:
+            material: WOODEN_SWORD
+            amount: 1
+            name: "<gradient:#2563eb:#38bdf8><bold>Lapis Fa Kard III</bold></gradient>"
+            lore:
+              - "&#94a3b8A Gyémánt Bányában Kő Karddá fejleszthető!"
+            enchants:
+              SHARPNESS: 3
+              KNOCKBACK: 1
+              UNBREAKING: 3
+      armor:
+        # --- 1. sor: Lapis Bőr Szett I (Királykék #1d4ed8) ---
+        lapis_helmet_1:
+          slot: 10
+          gear-id: lapis_helmet_1
+          requires-gear: coal_helmet_2
+          requires-gear-name: "&#e2e8f0Szén Bőr Sisak II"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 48
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: LEATHER_HELMET
+            amount: 1
+            name: "&#3b82f6&lLapis Bőr Sisak I"
+            leather-color: "#1d4ed8"
+            enchants:
+              PROTECTION: 1
+              UNBREAKING: 3
+        lapis_chest_1:
+          slot: 12
+          gear-id: lapis_chest_1
+          requires-gear: coal_chest_2
+          requires-gear-name: "&#e2e8f0Szén Bőr Mellvért II"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 64
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: LEATHER_CHESTPLATE
+            amount: 1
+            name: "&#3b82f6&lLapis Bőr Mellvért I"
+            leather-color: "#1d4ed8"
+            enchants:
+              PROTECTION: 1
+              UNBREAKING: 3
+        lapis_legs_1:
+          slot: 14
+          gear-id: lapis_legs_1
+          requires-gear: coal_legs_2
+          requires-gear-name: "&#e2e8f0Szén Bőr Nadrág II"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 56
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: LEATHER_LEGGINGS
+            amount: 1
+            name: "&#3b82f6&lLapis Bőr Nadrág I"
+            leather-color: "#1d4ed8"
+            enchants:
+              PROTECTION: 1
+              UNBREAKING: 3
+        lapis_boots_1:
+          slot: 16
+          gear-id: lapis_boots_1
+          requires-gear: coal_boots_2
+          requires-gear-name: "&#e2e8f0Szén Bőr Csizma II"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 48
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: LEATHER_BOOTS
+            amount: 1
+            name: "&#3b82f6&lLapis Bőr Csizma I"
+            leather-color: "#1d4ed8"
+            enchants:
+              PROTECTION: 1
+              UNBREAKING: 3
+        # --- 2. sor: Lapis Bőr Szett II (Égkék #38bdf8) ---
+        lapis_helmet_2:
+          slot: 19
+          gear-id: lapis_helmet_2
+          requires-gear: lapis_helmet_1
+          requires-gear-name: "&#3b82f6Lapis Bőr Sisak I"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 64
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: LEATHER_HELMET
+            amount: 1
+            name: "&#38bdf8&lLapis Bőr Sisak II"
+            leather-color: "#38bdf8"
+            enchants:
+              PROTECTION: 2
+              UNBREAKING: 3
+        lapis_chest_2:
+          slot: 21
+          gear-id: lapis_chest_2
+          requires-gear: lapis_chest_1
+          requires-gear-name: "&#3b82f6Lapis Bőr Mellvért I"
+          cost:
+            material: LAPIS_BLOCK
+            amount: 10
+            display-name: "&#2563ebLapis Blokk"
+          reward:
+            material: LEATHER_CHESTPLATE
+            amount: 1
+            name: "&#38bdf8&lLapis Bőr Mellvért II"
+            leather-color: "#38bdf8"
+            enchants:
+              PROTECTION: 2
+              UNBREAKING: 3
+        lapis_legs_2:
+          slot: 23
+          gear-id: lapis_legs_2
+          requires-gear: lapis_legs_1
+          requires-gear-name: "&#3b82f6Lapis Bőr Nadrág I"
+          cost:
+            material: LAPIS_BLOCK
+            amount: 8
+            display-name: "&#2563ebLapis Blokk"
+          reward:
+            material: LEATHER_LEGGINGS
+            amount: 1
+            name: "&#38bdf8&lLapis Bőr Nadrág II"
+            leather-color: "#38bdf8"
+            enchants:
+              PROTECTION: 2
+              UNBREAKING: 3
+        lapis_boots_2:
+          slot: 25
+          gear-id: lapis_boots_2
+          requires-gear: lapis_boots_1
+          requires-gear-name: "&#3b82f6Lapis Bőr Csizma I"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 64
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: LEATHER_BOOTS
+            amount: 1
+            name: "&#38bdf8&lLapis Bőr Csizma II"
+            leather-color: "#38bdf8"
+            enchants:
+              PROTECTION: 2
+              UNBREAKING: 3
+      pickaxes:
+        lapis_pick_1:
+          slot: 11
+          gear-id: lapis_pick_1
+          requires-gear: coal_pick_3
+          requires-gear-name: "&#f1f5f9Szén Csákány III"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 48
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: STONE_PICKAXE
+            amount: 1
+            name: "&#3b82f6&lLapis Csákány I"
+            enchants:
+              EFFICIENCY: 3
+              UNBREAKING: 3
+        lapis_pick_2:
+          slot: 13
+          gear-id: lapis_pick_2
+          requires-gear: lapis_pick_1
+          requires-gear-name: "&#3b82f6Lapis Csákány I"
+          cost:
+            material: LAPIS_LAZULI
+            amount: 64
+            display-name: "&#3b82f6Lapis Lazuli"
+          reward:
+            material: IRON_PICKAXE
+            amount: 1
+            name: "&#60a5fa&lLapis Csákány II"
+            enchants:
+              EFFICIENCY: 2
+              FORTUNE: 1
+              UNBREAKING: 3
+        lapis_pick_3:
+          slot: 15
+          gear-id: lapis_pick_3
+          requires-gear: lapis_pick_2
+          requires-gear-name: "&#60a5faLapis Csákány II"
+          cost:
+            material: LAPIS_BLOCK
+            amount: 12
+            display-name: "&#2563ebLapis Blokk"
+          reward:
+            material: IRON_PICKAXE
+            amount: 1
+            name: "<gradient:#2563eb:#38bdf8><bold>Lapis Csákány III</bold></gradient>"
+            enchants:
+              EFFICIENCY: 3
+              FORTUNE: 1
+              UNBREAKING: 3
+
+  # ==================================================================
+  # 3. GYÉMÁNT BÁNYA (Legfelső bánya — Türkiz/Cián bőr + KŐ KARD I-III!)
+  # ==================================================================
+  diamond:
+    display-name: "<gradient:#06b6d4:#67e8f9><bold>Gyémánt Bánya</bold></gradient>"
+    npc-name: "<gradient:#06b6d4:#38bdf8><bold>✦ Gyémánt Kereskedő ✦</bold></gradient>"
+    accent-color: "#06b6d4"
+    blocks:
+      - DIAMOND_ORE
+      - DEEPSLATE_DIAMOND_ORE
+      - DIAMOND_BLOCK
+    mob:
+      enabled: true
+      blocks-to-spawn: 30
+      entity-type: SKELETON
+      name: "&#22d3ee&lGyémánt Őrző"
+      max-health: 20.0
+      attack-damage: 4.5
+      drop-material: DIAMOND
+      drop-min: 4
+      drop-max: 10
+      despawn-seconds: 120
+    categories:
+      swords:
+        diamond_sword_1:
+          slot: 11
+          gear-id: diamond_sword_1
+          requires-gear: lapis_sword_3
+          requires-gear-name: "&#38bdf8Lapis Fa Kard III"
+          cost:
+            material: DIAMOND
+            amount: 32
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: STONE_SWORD
+            amount: 1
+            name: "&#06b6d4&lGyémánt Kő Kard I"
+            lore:
+              - "&#94a3b8A legfelső bánya Kő Pengéje!"
+            enchants:
+              SHARPNESS: 2
+              UNBREAKING: 3
+        diamond_sword_2:
+          slot: 13
+          gear-id: diamond_sword_2
+          requires-gear: diamond_sword_1
+          requires-gear-name: "&#06b6d4Gyémánt Kő Kard I"
+          cost:
+            material: DIAMOND
+            amount: 48
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: STONE_SWORD
+            amount: 1
+            name: "&#22d3ee&lGyémánt Kő Kard II"
+            enchants:
+              SHARPNESS: 3
+              UNBREAKING: 3
+        diamond_sword_3:
+          slot: 15
+          gear-id: diamond_sword_3
+          requires-gear: diamond_sword_2
+          requires-gear-name: "&#22d3eeGyémánt Kő Kard II"
+          cost:
+            material: DIAMOND
+            amount: 64
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: STONE_SWORD
+            amount: 1
+            name: "<gradient:#06b6d4:#67e8f9><bold>Mester Kő Kard III</bold></gradient>"
+            lore:
+              - "&#67e8f9A BoxPvP csúcs fegyvere!"
+            enchants:
+              SHARPNESS: 4
+              UNBREAKING: 3
+      armor:
+        # --- 1. sor: Gyémánt Bőr Szett I (Mély Türkiz #0891b2) ---
+        diamond_helmet_1:
+          slot: 10
+          gear-id: diamond_helmet_1
+          requires-gear: lapis_helmet_2
+          requires-gear-name: "&#38bdf8Lapis Bőr Sisak II"
+          cost:
+            material: DIAMOND
+            amount: 24
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: LEATHER_HELMET
+            amount: 1
+            name: "&#06b6d4&lGyémánt Bőr Sisak I"
+            leather-color: "#0891b2"
+            enchants:
+              PROTECTION: 2
+              UNBREAKING: 3
+        diamond_chest_1:
+          slot: 12
+          gear-id: diamond_chest_1
+          requires-gear: lapis_chest_2
+          requires-gear-name: "&#38bdf8Lapis Bőr Mellvért II"
+          cost:
+            material: DIAMOND
+            amount: 36
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: LEATHER_CHESTPLATE
+            amount: 1
+            name: "&#06b6d4&lGyémánt Bőr Mellvért I"
+            leather-color: "#0891b2"
+            enchants:
+              PROTECTION: 2
+              UNBREAKING: 3
+        diamond_legs_1:
+          slot: 14
+          gear-id: diamond_legs_1
+          requires-gear: lapis_legs_2
+          requires-gear-name: "&#38bdf8Lapis Bőr Nadrág II"
+          cost:
+            material: DIAMOND
+            amount: 32
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: LEATHER_LEGGINGS
+            amount: 1
+            name: "&#06b6d4&lGyémánt Bőr Nadrág I"
+            leather-color: "#0891b2"
+            enchants:
+              PROTECTION: 2
+              UNBREAKING: 3
+        diamond_boots_1:
+          slot: 16
+          gear-id: diamond_boots_1
+          requires-gear: lapis_boots_2
+          requires-gear-name: "&#38bdf8Lapis Bőr Csizma II"
+          cost:
+            material: DIAMOND
+            amount: 24
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: LEATHER_BOOTS
+            amount: 1
+            name: "&#06b6d4&lGyémánt Bőr Csizma I"
+            leather-color: "#0891b2"
+            enchants:
+              PROTECTION: 2
+              UNBREAKING: 3
+        # --- 2. sor: Gyémánt Bőr Szett II (Ragyogó Cián #67e8f9) ---
+        diamond_helmet_2:
+          slot: 19
+          gear-id: diamond_helmet_2
+          requires-gear: diamond_helmet_1
+          requires-gear-name: "&#06b6d4Gyémánt Bőr Sisak I"
+          cost:
+            material: DIAMOND
+            amount: 48
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: LEATHER_HELMET
+            amount: 1
+            name: "<gradient:#06b6d4:#67e8f9><bold>Gyémánt Bőr Sisak II</bold></gradient>"
+            leather-color: "#67e8f9"
+            enchants:
+              PROTECTION: 3
+              UNBREAKING: 3
+        diamond_chest_2:
+          slot: 21
+          gear-id: diamond_chest_2
+          requires-gear: diamond_chest_1
+          requires-gear-name: "&#06b6d4Gyémánt Bőr Mellvért I"
+          cost:
+            material: DIAMOND
+            amount: 64
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: LEATHER_CHESTPLATE
+            amount: 1
+            name: "<gradient:#06b6d4:#67e8f9><bold>Gyémánt Bőr Mellvért II</bold></gradient>"
+            leather-color: "#67e8f9"
+            enchants:
+              PROTECTION: 3
+              UNBREAKING: 3
+        diamond_legs_2:
+          slot: 23
+          gear-id: diamond_legs_2
+          requires-gear: diamond_legs_1
+          requires-gear-name: "&#06b6d4Gyémánt Bőr Nadrág I"
+          cost:
+            material: DIAMOND
+            amount: 56
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: LEATHER_LEGGINGS
+            amount: 1
+            name: "<gradient:#06b6d4:#67e8f9><bold>Gyémánt Bőr Nadrág II</bold></gradient>"
+            leather-color: "#67e8f9"
+            enchants:
+              PROTECTION: 3
+              UNBREAKING: 3
+        diamond_boots_2:
+          slot: 25
+          gear-id: diamond_boots_2
+          requires-gear: diamond_boots_1
+          requires-gear-name: "&#06b6d4Gyémánt Bőr Csizma I"
+          cost:
+            material: DIAMOND
+            amount: 48
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: LEATHER_BOOTS
+            amount: 1
+            name: "<gradient:#06b6d4:#67e8f9><bold>Gyémánt Bőr Csizma II</bold></gradient>"
+            leather-color: "#67e8f9"
+            enchants:
+              PROTECTION: 3
+              UNBREAKING: 3
+      pickaxes:
+        diamond_pick_1:
+          slot: 11
+          gear-id: diamond_pick_1
+          requires-gear: lapis_pick_3
+          requires-gear-name: "&#38bdf8Lapis Csákány III"
+          cost:
+            material: DIAMOND
+            amount: 32
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: IRON_PICKAXE
+            amount: 1
+            name: "&#06b6d4&lGyémánt Csákány I"
+            enchants:
+              EFFICIENCY: 3
+              FORTUNE: 2
+              UNBREAKING: 3
+        diamond_pick_2:
+          slot: 13
+          gear-id: diamond_pick_2
+          requires-gear: diamond_pick_1
+          requires-gear-name: "&#06b6d4Gyémánt Csákány I"
+          cost:
+            material: DIAMOND
+            amount: 48
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: IRON_PICKAXE
+            amount: 1
+            name: "&#22d3ee&lGyémánt Csákány II"
+            enchants:
+              EFFICIENCY: 4
+              FORTUNE: 2
+              UNBREAKING: 3
+        diamond_pick_3:
+          slot: 15
+          gear-id: diamond_pick_3
+          requires-gear: diamond_pick_2
+          requires-gear-name: "&#22d3eeGyémánt Csákány II"
+          cost:
+            material: DIAMOND
+            amount: 64
+            display-name: "&#22d3eeGyémánt"
+          reward:
+            material: IRON_PICKAXE
+            amount: 1
+            name: "<gradient:#06b6d4:#67e8f9><bold>Mester Csákány III</bold></gradient>"
+            enchants:
+              EFFICIENCY: 5
+              FORTUNE: 3
+              UNBREAKING: 3

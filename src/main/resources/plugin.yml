@@ -1,0 +1,21 @@
+name: MLBoxPvP
+version: '${version}'
+main: hu.mlboxpvp.MLBoxPvPPlugin
+api-version: '1.21.8'
+folia-supported: true
+author: MLBoxPvP
+description: Clean BoxPvP Mine NPC Shop & Mine Guardian Mob Plugin (1.21.8 - 26.4)
+
+commands:
+  mlbox:
+    description: MLBoxPvP fő kezelőparancs (NPC, Bánya, Cserék, Mobok, Reload)
+    usage: /mlbox <npc|mine|trade|mob|open|reload|help>
+    aliases: [mlboxpvp, boxpvp, box]
+
+permissions:
+  mlboxpvp.admin:
+    description: Teljes adminisztrátori jogosultság az MLBoxPvP parancsaihoz
+    default: op
+  mlboxpvp.use:
+    description: Bánya NPC boltok használata
+    default: true
